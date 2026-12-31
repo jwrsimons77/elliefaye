@@ -73,18 +73,18 @@
 }
 </script>
 </head>
-<body>
+<body class="tales">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="/"><img class="logo-mark" src="/images/blue-orangutan.svg" alt="" width="26" height="53">{{ site.name }}</a>
-    <button class="nav-toggle" aria-label="Toggle navigation">Menu</button>
-    <nav class="site-nav" aria-label="Main navigation">
+    <button aria-expanded="false" aria-controls="links" class="nav-toggle" aria-label="Toggle navigation">Menu</button>
+    <nav id="links" class="site-nav" aria-label="Main navigation">
       <a href="/"{% if page.url == "/" %} class="active" aria-current="page"{% endif %}>Home</a>
       <a href="/book-reviews/"{% if "/book-reviews/" in page.url %} class="active" aria-current="page"{% endif %}>Book Reviews</a>
       <a href="/poems/"{% if "/poems/" in page.url %} class="active" aria-current="page"{% endif %}>Poems</a>
       <a href="/about/"{% if page.url == "/about/" %} class="active" aria-current="page"{% endif %}>About</a>
-      <a href="/portfolio/home/">Portfolio</a>
+      <a class="subscribe" href="/subscriptions/">Reading subscriptions</a>
     </nav>
   </div>
 </header>
@@ -96,6 +96,7 @@
     <div class="footer-col">
       <h4>Site Map</h4>
       <a href="/">Home</a>
+      <a href="/subscriptions/">Reading subscriptions</a>
       <a href="/book-reviews/">Book Reviews</a>
       <a href="/poems/">Poems</a>
       <a href="/about/">About</a>

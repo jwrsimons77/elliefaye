@@ -1,0 +1,33 @@
+<div id="plan" class="wrap">
+  <div>
+    {% if isHome %}<h2>Build your subscription</h2>{% else %}<h1>Reading subscriptions</h1>{% endif %}
+    <p>One handpicked paperback a month. UK postage included. Pay once, with no automatic renewal.</p>
+    {% if not shop.enabled %}<p class="notice">Coming soon · Try the planner with sample prices. Checkout is closed.</p>{% endif %}
+    <details><summary>How do gifts work?</summary>Choose the reader’s tastes and add a message. Enter their name and UK address for delivery at checkout, using your own email for the receipt.</details>
+    <details><summary>What if I’ve read it?</summary>List recent reads and anything you’d prefer to skip in the notes so I can steer clear of them.</details>
+  </div>
+  <form id="reader">
+    <fieldset><legend>Who’s reading?</legend>
+      <label><input type="radio" name="who" value="me" checked><span>For me</span></label>
+      <label><input type="radio" name="who" value="gift"><span>A gift ♡</span></label>
+    </fieldset>
+    <label hidden id="message">Gift message<textarea maxlength="300" name="message"></textarea></label>
+    <fieldset><legend>How many months?</legend>
+      {% for months, price in plans %}
+      <label><input type="radio" name="months" value="{{ months }}" data-price="{{ price }}" {% if loop.first %}checked{% endif %}><span>{{ months }}<small>£{{ price }}</small></span></label>
+      {% endfor %}
+    </fieldset>
+    <fieldset><legend>What’s on the bookshelf?</legend>
+      {% for genre in ["Literary fiction","Mystery","Romance","Fantasy","Poetry","Non-fiction"] %}
+      <label><input type="checkbox" name="genre" value="{{ genre }}"><span>{{ genre }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <label>Favourite books or titles to avoid (optional)
+      <textarea name="notes" maxlength="400" placeholder="Loved Piranesi. No horror, please!"></textarea>
+    </label>
+    <output aria-live="polite"></output>
+    {% if shop.enabled %}<button class="action">Continue to Stripe →</button>{% else %}<button type="button" class="action">Preview my plan →</button>{% endif %}
+    <p role="status"></p>
+  </form>
+</div>
+<script defer src="/js/plans.js"></script>

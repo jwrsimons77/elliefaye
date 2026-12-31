@@ -111,3 +111,17 @@ Squarespace editor first and swap the `data-hls-src` attributes for local files.
 
 **Audio.** The three Changing Minds on HIV radio ads are self-hosted in `audio/`,
 with no Squarespace dependency.
+
+## Reading subscriptions
+
+The planner defaults to preview mode. Confirm the GBP totals in _data/plans.json,
+UK postage, refund terms, privacy notice and fulfilment arrangements before launch.
+For a test deploy set BOOKS_ENABLED=true and STRIPE_SECRET_KEY to a Stripe test
+secret in Netlify (build and functions scopes), then rebuild. Keep secrets out
+of Git. Test gift and personal checkout, receipt settings and shipping addresses.
+Use the live key only for production after testing. Rebuild after changing mode.
+
+Orders are prepaid. Verify paid status in Stripe before shipping. Use Checkout
+shipping details and payment metadata for the reader profile, gift note and
+number of monthly deliveries. Track dispatches manually. The return page is
+not proof of payment. Cancelling checkout may reset the questionnaire.
